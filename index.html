@@ -60,6 +60,10 @@
   /* 照片框 + 熱點 */
   .shot{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px rgba(0,0,0,.35)}
   .shot img{transform:scale(1.04)}
+  .scene-card{aspect-ratio:1/1;background:linear-gradient(180deg,#dfeae0 0%,#eef4ee 55%,#e7eee8 100%)}
+  .scene-card svg{width:100%;height:100%;display:block}
+  .scene-tag{position:absolute;left:16px;bottom:16px;background:rgba(52,73,73,.92);color:#fff;font-family:var(--disp);
+             font-weight:600;font-size:.8rem;letter-spacing:.04em;padding:9px 16px;border-radius:999px;backdrop-filter:blur(4px)}
   .hot{position:absolute;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5);
        display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;cursor:pointer;z-index:3}
   .hot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,255,255,.6);animation:ping 2.4s ease-out infinite}
@@ -145,30 +149,28 @@
   <div class="wrap">
     <div class="grid">
       <div>
-        <div class="kicker" data-hero style="color:var(--peach);margin-bottom:20px">低碳里程餐盒・EST. 嘉義朴子</div>
+        <div class="kicker" data-hero style="color:var(--peach);margin-bottom:20px">農民直送・低碳里程餐盒・嘉義朴子</div>
         <h1>
           <span class="row"><span class="mask"><span data-hero>把產地，</span></span></span>
           <span class="row"><span class="mask"><span data-hero>送上<em>餐桌</em>。</span></span></span>
         </h1>
-        <p class="lead" data-hero>產地多在二十公里內，有的五公里、三公里。在地小農、長者與青年，一起把最短的距離，變成最好的一餐。</p>
+        <p class="lead" data-hero>沒有中盤、沒有長途冷鏈。農民從產地直接送達，產地多在二十公里內，有的五公里、三公里——把最短的距離，變成最好的一餐。</p>
         <div class="cta" data-hero>
           <a class="pill solid" href="#end">立即訂餐 →</a>
           <a class="pill ghost" href="#say">認識誠農</a>
         </div>
       </div>
       <div>
-        <div class="shot" data-hero>
-          <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="低碳里程餐盒" />
-          <div class="hot" style="top:18%;left:20%">+<span class="tip">當季在地時蔬</span></div>
-          <div class="hot" style="top:54%;left:62%">+<span class="tip">嘉南平原好米</span></div>
-          <div class="hot" style="top:78%;left:30%">+<span class="tip">二十公里內現採</span></div>
+        <div class="shot scene-card" data-hero>
+          <svg id="scene" viewBox="80 78 600 560" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="scene-tag">農民直送・產地到餐桌</div>
         </div>
       </div>
     </div>
     <div class="strip" data-hero>
       <div class="it"><span class="n">01</span><span class="t">在地採購</span></div>
       <div class="it"><span class="n">02</span><span class="t">共同備餐</span></div>
-      <div class="it"><span class="n">03</span><span class="t">低碳配送</span></div>
+      <div class="it"><span class="n">03</span><span class="t">農民直送</span></div>
       <div class="it"><span class="n">04</span><span class="t">共好回流</span></div>
     </div>
   </div>
@@ -208,8 +210,8 @@
       <div class="c"><div class="n">02</div><h4>共同備餐</h4><p>農村閒置人力、長者一起種菜、備料、做餐。</p></div>
     </article>
     <article class="tile reveal">
-      <div class="bg"><img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800" alt="低碳配送" /></div>
-      <div class="c"><div class="n">03</div><h4>低碳配送</h4><p>短程配送、餐盒回收循環，里程降到最低。</p></div>
+      <div class="bg"><img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800" alt="農民直送" /></div>
+      <div class="c"><div class="n">03</div><h4>農民直送</h4><p>農民從產地直接送達，沒有中盤、沒有長途冷鏈。</p></div>
     </article>
     <article class="tile plain reveal">
       <div class="c"><div class="n">04</div><h4>共好<br>回流</h4></div>
@@ -247,6 +249,7 @@
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
 <script>
 (function(){
   var hasGSAP = !!(window.gsap && window.ScrollTrigger);
@@ -348,6 +351,96 @@
   document.querySelectorAll('img').forEach(function(img){
     img.addEventListener('error',function(){ var p=img.parentElement; p.style.background='linear-gradient(135deg,#344949,#557571)'; img.style.display='none'; });
   });
+})();
+</script>
+
+<!-- 等距「農民直送」動畫場景 -->
+<script>
+(function(){
+  var svg=document.getElementById('scene');
+  if(!svg || !window.gsap) return;
+  var NS='http://www.w3.org/2000/svg';
+  var OX=380, OY=200, HW=30, HH=15, ZU=30;
+  function P(x,y,z){ z=z||0; return [OX+(x-y)*HW, OY+(x+y)*HH - z*ZU]; }
+  function poly(pts,fill){ var p=document.createElementNS(NS,'polygon'); p.setAttribute('points',pts.map(function(a){return a.join(',');}).join(' ')); p.setAttribute('fill',fill); return p; }
+  function add(el,parent){ (parent||svg).appendChild(el); return el; }
+  function g(id){ var e=document.createElementNS(NS,'g'); if(id)e.id=id; return e; }
+  function box(x,y,w,d,h,c,z0,parent){ z0=z0||0; var grp=g();
+    var A=P(x,y,z0+h),B=P(x+w,y,z0+h),C=P(x+w,y+d,z0+h),D=P(x,y+d,z0+h);
+    var F=P(x+w,y,z0),G=P(x+w,y+d,z0),H=P(x,y+d,z0);
+    add(poly([B,F,G,C],c.right),grp); add(poly([D,C,G,H],c.left),grp); add(poly([A,B,C,D],c.top),grp);
+    return add(grp,parent); }
+
+  // 太陽
+  var sun=add(g('s_sun'));
+  (function(){ var c=document.createElementNS(NS,'circle');c.setAttribute('cx',640);c.setAttribute('cy',128);c.setAttribute('r',40);c.setAttribute('fill','#E6C97E');sun.appendChild(c);
+    for(var i=0;i<12;i++){ var a=i*Math.PI/6,r1=50,r2=70,l=document.createElementNS(NS,'line');
+      l.setAttribute('x1',640+Math.cos(a)*r1);l.setAttribute('y1',128+Math.sin(a)*r1);
+      l.setAttribute('x2',640+Math.cos(a)*r2);l.setAttribute('y2',128+Math.sin(a)*r2);
+      l.setAttribute('stroke','#E6C97E');l.setAttribute('stroke-width',5);l.setAttribute('stroke-linecap','round');sun.appendChild(l);} })();
+  function cloud(cx,cy,s){ var c=g();c.classList.add('s_cloud');
+    [[0,0,26],[24,6,20],[-22,7,18],[6,-12,18]].forEach(function(p){var e=document.createElementNS(NS,'circle');e.setAttribute('cx',cx+p[0]*s);e.setAttribute('cy',cy+p[1]*s);e.setAttribute('r',p[2]*s);e.setAttribute('fill','#fff');e.setAttribute('opacity',.92);c.appendChild(e);});return add(c);}
+  cloud(180,120,1);cloud(480,80,.7);cloud(340,170,.5);
+
+  // 地台
+  add(poly([P(0,0),P(10,0),P(10,10),P(0,10)],'#cdd8cf'));
+  add(poly([P(0,10),P(10,10),P(10,10,-0.5),P(0,10,-0.5)],'#9fb0a3'));
+  add(poly([P(10,0),P(10,10),P(10,10,-0.5),P(10,0,-0.5)],'#8aa093'));
+
+  // 農田 + 作物
+  [[0.6,5.2,3.2,3.6],[0.6,1.4,3.0,3.0]].forEach(function(p){
+    var px=p[0],py=p[1],pw=p[2],pd=p[3];
+    add(poly([P(px,py),P(px+pw,py),P(px+pw,py+pd),P(px,py+pd)],'#7a9a63'));
+    for(var r=0;r<4;r++)for(var cc=0;cc<4;cc++){ var gx=px+0.4+cc*(pw-0.8)/3, gy=py+0.4+r*(pd-0.8)/3, s=P(gx,gy,0.05);
+      var e=document.createElementNS(NS,'circle');e.setAttribute('cx',s[0]);e.setAttribute('cy',s[1]-4);e.setAttribute('r',5);
+      e.setAttribute('fill',(r+cc)%3===0?'#D9A68D':((r+cc)%3===1?'#C9A86A':'#5f7d4e'));e.classList.add('s_crop');add(e); } });
+
+  // 道路（田 → 食堂門口）
+  add(poly([P(2.4,7.2,0.02),P(6.2,5.6,0.02),P(6.6,4.9,0.02),P(2.8,6.5,0.02)],'#e7ddc7'));
+  (function(){ var a=P(2.6,6.8,0.02),b=P(6.4,5.2,0.02),path=document.createElementNS(NS,'path');
+    path.setAttribute('id','s_road');path.setAttribute('fill','none');path.setAttribute('d','M '+a[0]+' '+a[1]+' L '+b[0]+' '+b[1]);
+    path.setAttribute('stroke','#cdbf9e');path.setAttribute('stroke-width',3);path.setAttribute('stroke-dasharray','10 12');path.setAttribute('stroke-linecap','round');add(path); })();
+
+  // 樹
+  function tree(x,y){ var t=g();t.classList.add('s_tree');var b=P(x,y,0),bx=b[0],by=b[1];
+    var trunk=document.createElementNS(NS,'rect');trunk.setAttribute('x',bx-3);trunk.setAttribute('y',by-18);trunk.setAttribute('width',6);trunk.setAttribute('height',18);trunk.setAttribute('fill','#7a5a44');t.appendChild(trunk);
+    [[0,-18,18],[0,-30,14],[0,-40,10]].forEach(function(p){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',bx+p[0]);c.setAttribute('cy',by+p[1]);c.setAttribute('r',p[2]);c.setAttribute('fill','#557571');t.appendChild(c);});
+    var hi=document.createElementNS(NS,'circle');hi.setAttribute('cx',bx-4);hi.setAttribute('cy',by-44);hi.setAttribute('r',6);hi.setAttribute('fill','#6b8f78');t.appendChild(hi);return add(t);}
+  tree(9.2,1.2);tree(8.6,8.4);tree(1.0,9.0);
+
+  // 食堂
+  box(6.2,2.2,2.6,2.6,2.4,{top:'#3f5654',left:'#2b3d3d',right:'#223230'});
+  (function(){ var z=2.4;
+    add(poly([P(6.0,2.0,z),P(9.0,2.0,z),P(8.8,2.4,z),P(6.2,2.4,z)],'#D9A68D'));
+    add(poly([P(6.2,2.4,z),P(8.8,2.4,z),P(8.8,5.0,z),P(6.2,5.0,z)],'#c88f74'));
+    add(poly([P(6.0,2.0,z),P(6.2,2.4,z),P(6.2,5.0,z),P(6.0,4.8,z)],'#e0b39c'));
+    add(poly([P(6.7,4.8,0),P(7.1,4.8,0),P(7.1,4.8,0.95),P(6.7,4.8,0.95)],'#EBD9B4'));
+    add(poly([P(7.4,4.8,0.6),P(7.8,4.8,0.6),P(7.8,4.8,1.2),P(7.4,4.8,1.2)],'#9fc1b3'));
+    var s0=P(6.2,4.9,1.7),s1=P(8.4,4.9,1.7),txt=document.createElementNS(NS,'text');
+    txt.setAttribute('x',(s0[0]+s1[0])/2);txt.setAttribute('y',(s0[1]+s1[1])/2);txt.setAttribute('fill','#fff');txt.setAttribute('font-size','22');txt.setAttribute('font-weight','700');txt.setAttribute('text-anchor','middle');txt.setAttribute('font-family','sans-serif');txt.textContent='誠農';add(txt); })();
+
+  // 貨車（戴斗笠農民直送）
+  var tk=g('s_truck');
+  box(0,0,1.6,0.9,0.9,{top:'#e6b59e',left:'#D9A68D',right:'#c2876b'},0,tk);
+  box(1.5,0,0.7,0.9,0.7,{top:'#3f5654',left:'#344949',right:'#223230'},0,tk);
+  (function(){ var h=P(1.85,0.45,0.78),hx=h[0],hy=h[1];
+    var head=document.createElementNS(NS,'circle');head.setAttribute('cx',hx);head.setAttribute('cy',hy);head.setAttribute('r',6);head.setAttribute('fill','#e8c9a0');tk.appendChild(head);
+    var hat=document.createElementNS(NS,'polygon');hat.setAttribute('points',(hx-20)+','+(hy-3)+' '+(hx+20)+','+(hy-3)+' '+hx+','+(hy-22));hat.setAttribute('fill','#d8b87a');tk.appendChild(hat);
+    var brim=document.createElementNS(NS,'ellipse');brim.setAttribute('cx',hx);brim.setAttribute('cy',hy-3);brim.setAttribute('rx',20);brim.setAttribute('ry',5);brim.setAttribute('fill','#c8a464');tk.appendChild(brim); })();
+  [[0.5,0.45],[0.9,0.4],[1.1,0.55]].forEach(function(p){var s=P(p[0],p[1],0.95),e=document.createElementNS(NS,'circle');e.setAttribute('cx',s[0]);e.setAttribute('cy',s[1]);e.setAttribute('r',5);e.setAttribute('fill','#6f8f5f');tk.appendChild(e);});
+  [[0.2,0.95],[1.3,0.95],[1.9,0.95]].forEach(function(p){var s=P(p[0],p[1],0),e=document.createElementNS(NS,'circle');e.setAttribute('cx',s[0]);e.setAttribute('cy',s[1]+2);e.setAttribute('r',6);e.setAttribute('fill','#2b2b2b');tk.appendChild(e);});
+  add(tk);
+
+  // 動畫
+  if(window.MotionPathPlugin) gsap.registerPlugin(MotionPathPlugin);
+  gsap.timeline({repeat:-1})
+    .fromTo('#s_truck',{opacity:0},{opacity:1,duration:.5},0)
+    .to('#s_truck',{duration:5,ease:'none',motionPath:{path:'#s_road',align:'#s_road',alignOrigin:[0.5,0.9]}},0)
+    .to('#s_truck',{opacity:0,duration:.5},'-=.3');
+  gsap.fromTo('.s_cloud',{x:-30},{x:60,duration:14,repeat:-1,yoyo:true,ease:'sine.inOut',stagger:2});
+  gsap.to('#s_sun',{rotation:360,svgOrigin:'640 128',duration:60,repeat:-1,ease:'none'});
+  gsap.to('.s_crop',{y:'-=3',duration:1.4,repeat:-1,yoyo:true,ease:'sine.inOut',stagger:{each:0.05,from:'random'}});
+  gsap.to('.s_tree',{rotation:2,transformOrigin:'bottom center',duration:2.6,repeat:-1,yoyo:true,ease:'sine.inOut',stagger:.3});
 })();
 </script>
 </body>
